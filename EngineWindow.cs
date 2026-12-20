@@ -3,6 +3,7 @@ using OpenTK.Windowing.Common;
 using OpenTK.Mathematics;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 using OpenTK.Graphics.OpenGL4;
+using Moteur3D.Graphics;
 
 namespace Moteur3D;
 class EngineWindow : GameWindow {
@@ -20,7 +21,7 @@ class EngineWindow : GameWindow {
     private int _colorIndex = 0;
     private int _vbo;
     private int _vao;
-    private int _shaderProgram;
+    private Shader? _shader;
 
 
     public EngineWindow(GameWindowSettings gameWindowSettings, NativeWindowSettings nativeWindowSettings) : base(gameWindowSettings, nativeWindowSettings) {
@@ -29,73 +30,7 @@ class EngineWindow : GameWindow {
     protected override void OnLoad() {
         base.OnLoad();
 
-        string vertexShaderSource = 
-        """
-        #version 410 core
-
-        layout(location = 0) in vec3 aPosition;
-
-        void main() {
-
-            gl_Position = vec4(aPosition, 1.0);
-
-        }
-        
-        """;
-
-        string fragmentShaderSource = 
-        """
-        #version 410 core
-
-        out vec4 FragColor;
-
-        void main() {
-
-            FragColor = vec4(1.0, 0.5, 0.2, 1.0);
-
-        }
-        
-        """;
-
-        // 1. Compiler le vertex shader -> renvoie un ID entier (handle GPU)
-        int vertexShaderId = GL.CreateShader(ShaderType.VertexShader);
-        GL.ShaderSource(vertexShaderId, vertexShaderSource);
-        GL.CompileShader(vertexShaderId);
-
-        string vertexLog = GL.GetShaderInfoLog(vertexShaderId);
-        if (!string.IsNullOrEmpty(vertexLog))
-        {
-            Console.WriteLine($"Vertex shader error: {vertexLog}");
-        }
-
-        // 2. Compiler le fragment shader -> renvoie son propre ID entier
-        int fragmentShaderId = GL.CreateShader(ShaderType.FragmentShader);
-        GL.ShaderSource(fragmentShaderId, fragmentShaderSource);
-        GL.CompileShader(fragmentShaderId);
-
-        string fragmentLog = GL.GetShaderInfoLog(fragmentShaderId);
-        if (!string.IsNullOrEmpty(fragmentLog))
-        {
-            Console.WriteLine($"Fragment shader error: {fragmentLog}");
-        }
-
-        // 3. Créer le programme, attacher les DEUX shaders via leurs IDs, puis lier
-        _shaderProgram = GL.CreateProgram();
-        GL.AttachShader(_shaderProgram, vertexShaderId);
-        GL.AttachShader(_shaderProgram, fragmentShaderId);
-        GL.LinkProgram(_shaderProgram);
-
-        string programLog = GL.GetProgramInfoLog(_shaderProgram);
-        if (!string.IsNullOrEmpty(programLog))
-        {
-            Console.WriteLine($"Program link error: {programLog}");
-        }
-
-        // 4. Nettoyer les shaders intermédiaires (le programme contient déjà le résultat lié)
-        GL.DetachShader(_shaderProgram, vertexShaderId);
-        GL.DetachShader(_shaderProgram, fragmentShaderId);
-        GL.DeleteShader(vertexShaderId);
-        GL.DeleteShader(fragmentShaderId);
+        _shader = new Shader(Path.Combine(AppContext.BaseDirectory, "Shaders", "basic.vert"), Path.Combine(AppContext.BaseDirectory, "Shaders", "basic.frag"));
 
 
         _vao = GL.GenVertexArray();
@@ -137,7 +72,7 @@ class EngineWindow : GameWindow {
         base.OnRenderFrame(args);
         GL.Clear(ClearBufferMask.ColorBufferBit); // Efface le buffer de couleur (avec la couleur de GL.ClearColor)
 
-        GL.UseProgram(_shaderProgram);
+        _shader?.Use();
         GL.BindVertexArray(_vao);
         GL.DrawArrays(PrimitiveType.Triangles, 0, 3);
 
@@ -149,7 +84,7 @@ class EngineWindow : GameWindow {
         base.OnUnload();
         GL.DeleteBuffer(_vbo);
         GL.DeleteVertexArray(_vao);
-        GL.DeleteProgram(_shaderProgram);
+        _shader?.Dispose();
     }
 
 }
