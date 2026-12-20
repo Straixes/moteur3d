@@ -1,5 +1,7 @@
 using System.IO;
 using OpenTK.Graphics.OpenGL4;
+using OpenTK.Mathematics;
+
 
 namespace Moteur3D.Graphics;
 
@@ -47,6 +49,12 @@ public class Shader : IDisposable
         }
 
         return shader;
+    }
+
+    public void setMatrix(string name, Matrix4 value)
+    {
+        int location = GL.GetUniformLocation(Handle, name);
+        GL.UniformMatrix4(location, false, ref value);
     }
 
     public void Use()

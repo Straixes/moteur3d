@@ -8,6 +8,8 @@ using Moteur3D.Graphics;
 namespace Moteur3D;
 class EngineWindow : GameWindow {
 
+    private float _rotation = 0f;
+
     private readonly float[] _vertices = {-0.5f, -0.5f, 0.5f, 1f, 0f, 0f,
                                            0.5f, -0.5f, 0.5f, 0f, 1, 0f,
                                            -0.5f, 0.5f, 0.5f, 0f, 0f, 1f,
@@ -73,6 +75,8 @@ class EngineWindow : GameWindow {
         GL.ClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y); // initialise le ViewPort
 
+        GL.Enable(EnableCap.DepthTest);
+
        //GL.PolygonMode(TriangleFace.FrontAndBack, PolygonMode.Line); // permet de voir les triangles
     }
 
@@ -84,6 +88,7 @@ class EngineWindow : GameWindow {
     protected override void OnUpdateFrame(FrameEventArgs args)
     {
         base.OnUpdateFrame(args);
+        _rotation += (float)args.Time;
         if (IsKeyPressed(Keys.Escape)){
             Close();
         }
@@ -99,13 +104,22 @@ class EngineWindow : GameWindow {
     protected override void OnRenderFrame(FrameEventArgs args)
     {
         base.OnRenderFrame(args);
-        GL.Clear(ClearBufferMask.ColorBufferBit); // Efface le buffer de couleur (avec la couleur de GL.ClearColor)
+        GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
         _shader?.Use();
         GL.BindVertexArray(_vao);
+
+        Matrix4 model = Matrix4.CreateRotationY(_rotation) * Matrix4.CreateRotationX(_rotation*0.5f);
+        Matrix4 view = Matrix4.CreateTranslation(0f, 0f, -3f);
+        float aspect = FramebufferSize.X / (float)FramebufferSize.Y;
+        Matrix4 projection = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(45f), aspect, 0.1f, 100f);
+        _shader?.setMatrix("uModel", model);
+        _shader?.setMatrix("uView", view);
+        _shader?.setMatrix("uProjection", projection);
+
         GL.DrawElements(PrimitiveType.Triangles, _indices.Length, DrawElementsType.UnsignedInt, 0);
 
-        SwapBuffers();                            // Échange le back-buffer (où on dessine) avec le front-buffer (affiché à l'écran)
+        SwapBuffers();   // Échange le back-buffer (où on dessine) avec le front-buffer (affiché à l'écran)
     }
 
     protected override void OnUnload()
