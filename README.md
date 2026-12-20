@@ -22,8 +22,8 @@ I use AI assistants (**Claude, Gemini, GPT**) as mentors and pair-programming gu
 
 ### Roadmap
 - [x] **Step 0 — Setup:** `.NET 10`, OpenTK, Git repository
-- [ ] **Step 1 — First Window:** OpenGL 4.1 context, render loop, keyboard input & Retina viewport *(in progress)*
-- [ ] **Step 2 — First 3D Render:** Triangle (VAO/VBO/GLSL) → EBO → rotating 3D cube with Z-buffer & MVP matrices
+- [x] **Step 1 — First Window:** OpenGL 4.1 context, render loop, keyboard input & Retina viewport
+- [ ] **Step 2 — First 3D Render:** Triangle (VAO/VBO/GLSL) → EBO → rotating 3D cube with Z-buffer & MVP matrices *(in progress)*
 - [ ] **Step 3 — Camera:** Free-look FPS camera + Blender-style Orbit / Zoom / Pan camera
 - [ ] **Step 4 — Scene & Architecture:** `Mesh`, `Transform`, `SceneObject`, `Scene`, GPU resource management
 - [ ] **Step 5 — Interactions:** Mouse raycasting, object picking (`AABB`), live manipulation
@@ -59,8 +59,8 @@ Je m'appuie sur des assistants IA (**Claude, Gemini, GPT**) comme mentors et out
 
 ### Feuille de route
 - [x] **Étape 0 — Environnement :** `.NET 10`, OpenTK, dépôt Git
-- [ ] **Étape 1 — Première fenêtre :** contexte OpenGL 4.1, boucle de rendu, clavier & viewport Retina *(en cours)*
-- [ ] **Étape 2 — Premier rendu 3D :** triangle (VAO/VBO/GLSL) → EBO → cube 3D qui tourne avec Z-buffer et matrices MVP
+- [x] **Étape 1 — Première fenêtre :** contexte OpenGL 4.1, boucle de rendu, clavier & viewport Retina
+- [ ] **Étape 2 — Premier rendu 3D :** triangle (VAO/VBO/GLSL) → EBO → cube 3D qui tourne avec Z-buffer et matrices MVP *(en cours)*
 - [ ] **Étape 3 — Caméra :** vue libre FPS + caméra Orbite / Zoom / Pan style Blender
 - [ ] **Étape 4 — Scène & Architecture :** `Mesh`, `Transform`, `SceneObject`, `Scene`, gestion mémoire GPU
 - [ ] **Étape 5 — Interactions :** raycasting souris, sélection d'objets (`AABB`), manipulation en direct
